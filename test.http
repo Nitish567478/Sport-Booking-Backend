@@ -1,0 +1,67 @@
+### Ping API
+GET http://localhost:4000/
+
+###
+
+### Get Courts
+GET http://localhost:4000/api/public/courts
+Content-Type: application/json
+
+###
+
+### Get Equipment
+GET http://localhost:4000/api/public/equipment
+Content-Type: application/json
+
+###
+
+### Get Coaches
+GET http://localhost:4000/api/public/coaches
+Content-Type: application/json
+
+###
+
+### Preview Price — Test Slot
+POST http://localhost:4000/api/bookings/preview
+Content-Type: application/json
+
+{
+  "courtId": "PASTE_ANY_REAL_COURT_ID_HERE",
+  "startTime": "2025-01-01T10:00:00.000Z",
+  "endTime": "2025-01-01T11:00:00.000Z",
+  "equipment": [],
+  "coachId": null
+}
+
+###
+
+### Create Booking — Test Booking
+POST http://localhost:4000/api/bookings
+Content-Type: application/json
+
+{
+  "courtId": "PASTE_ANY_REAL_COURT_ID_HERE",
+  "startTime": "2025-01-01T10:00:00.000Z",
+  "endTime": "2025-01-01T11:00:00.000Z",
+  "equipment": [],
+  "coachId": null,
+  "userId": null
+}
+
+###
+
+### Get Pricing Rules
+GET http://localhost:4000/api/admin/pricing-rules
+Content-Type: application/json
+
+###
+
+### Create Pricing Rule (Example: Weekend)
+POST http://localhost:4000/api/admin/pricing-rules
+Content-Type: application/json
+
+{
+  "type": "weekend",
+  "amount": 20,
+  "enabled": true
+}
