@@ -13,8 +13,6 @@ const {
 } = require('../controllers/adminController');
 
 const router = express.Router();
-
-// protect all admin routes (placeholder)
 router.use(adminAuth);
 
 // courts

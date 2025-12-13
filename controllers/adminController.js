@@ -3,7 +3,6 @@ const Equipment = require('../models/Equipment');
 const Coach = require('../models/Coach');
 const PricingRule = require('../models/PricingRule');
 
-// Courts
 async function listCourts(req, res, next) {
   try {
     const courts = await Court.find();
@@ -18,7 +17,7 @@ async function createCourt(req, res, next) {
   } catch (err) { next(err); }
 }
 
-// Equipment
+
 async function listEquipment(req, res, next) {
   try {
     const equipment = await Equipment.find();
@@ -33,7 +32,7 @@ async function createEquipment(req, res, next) {
   } catch (err) { next(err); }
 }
 
-// Coaches
+
 async function listCoaches(req, res, next) {
   try {
     const coaches = await Coach.find();

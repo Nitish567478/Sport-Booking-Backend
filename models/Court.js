@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const CourtSchema = new mongoose.Schema({
   name: { type: String, required: true },
   type: { type: String, enum: ['indoor', 'outdoor'], required: true },
-  basePrice: { type: Number, default: 10 }, // ✅ needed by pricing engine
+  basePrice: { type: Number, default: 10 }, 
   isActive: { type: Boolean, default: true },
 });
 

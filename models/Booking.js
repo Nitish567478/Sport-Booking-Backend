@@ -1,34 +1,50 @@
-const mongoose = require('mongoose');
-const { Schema } = mongoose;
+const mongoose = require("mongoose");
 
-const BookingSchema = new Schema({
-  userId: { type: Schema.Types.ObjectId, ref: 'User', required: false },
-  court: { type: Schema.Types.ObjectId, ref: 'Court', required: true },
-  startTime: { type: Date, required: true },
-  endTime: { type: Date, required: true },
-  resources: {
+const bookingSchema = new mongoose.Schema(
+  {
+    court: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Court",
+      required: true,
+    },
+
+    startTime: {
+      type: Date,
+      required: true,
+    },
+
+    endTime: {
+      type: Date,
+      required: true,
+    },
+
     equipment: [
       {
-        equipmentId: { type: Schema.Types.ObjectId, ref: 'Equipment' },
-        quantity: { type: Number, default: 1 }
-      }
+        equipmentId: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Equipment",
+        },
+        quantity: {
+          type: Number,
+          default: 1,
+        },
+      },
     ],
-    coach: { type: Schema.Types.ObjectId, ref: 'Coach', required: false }
-  },
-  status: {
-    type: String,
-    enum: ['confirmed', 'cancelled', 'waitlist'],
-    default: 'confirmed'
-  },
-  pricingBreakdown: {
-    basePrice: Number,
-    equipmentFee: Number,
-    coachFee: Number,
-    total: Number
-  },
-  createdAt: { type: Date, default: Date.now }
-});
 
-BookingSchema.index({ court: 1, startTime: 1, endTime: 1 });
+    coach: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Coach",
+      default: null,
+    },
 
-module.exports = mongoose.model('Booking', BookingSchema);
+    price: {
+      basePrice: { type: Number, default: 0 },
+      equipmentFee: { type: Number, default: 0 },
+      coachFee: { type: Number, default: 0 },
+      total: { type: Number, default: 0 },
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Booking", bookingSchema);
