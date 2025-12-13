@@ -1,36 +1,29 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const bodyParser = require("body-parser");
 
 const connectDB = require("./config/db");
-const bookingsRouter = require("./routes/bookings");
-const publicRouter = require("./routes/public");
-const adminRouter = require("./routes/admin");
-const { errorHandler } = require("./middleware/errorHandler");
+
+const publicRoutes = require("./routes/public");
+const bookingRoutes = require("./routes/bookings");
+const adminRoutes = require("./routes/admin");
 
 const app = express();
-app.use(cors());
-app.use(bodyParser.json());
 
-// API ROUTES
-app.use("/api/public", publicRouter);
-app.use("/api/bookings", bookingsRouter);
-app.use("/api/admin", adminRouter);
+app.use(cors());
+app.use(express.json());
+
+app.use("/api/public", publicRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.get("/", (req, res) => {
-  res.send("Badminton Court Booking API");
+  res.send("Sports Facility Booking API running");
 });
 
-app.use(errorHandler);
+connectDB(process.env.MONGO_URI);
 
 const PORT = process.env.PORT || 4000;
-const MONGO_URI = process.env.MONGO_URI;
-
-(async () => {
-  await connectDB(MONGO_URI);
-
-  app.listen(PORT, () => {
-    console.log(`Backend is running on port ${PORT}`);
-  });
-})();
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server listening on port ${PORT}`);
+});
